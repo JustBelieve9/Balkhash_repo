@@ -25,6 +25,12 @@
   --amber-text:#8A5610;
   --rust:#B33F2B;
   --toll:#3C7A5C;
+  --dep:#C1512F;
+  --anx:#1D7F86;
+  --acc:#3F7A4E;
+  --comp:#A94B72;
+  --mean:#8A600C;
+  --mod:#6A5AA0;
   --radius:10px;
   --radius-sm:6px;
   --maxw:1080px;
@@ -77,11 +83,16 @@ button{font:inherit;}
 .topbar-inner{
   max-width:var(--maxw);
   margin:0 auto;
-  padding:10px 5vw;
+  padding:10px 4vw;
   display:flex;
   align-items:center;
-  gap:18px;
-  flex-wrap:wrap;
+  gap:12px;
+  flex-wrap:nowrap;
+}
+@media (max-width:420px){
+  .topbar-inner{gap:8px;}
+  .brand{font-size:12px;}
+  .tab{padding:9px 12px; font-size:12.5px;}
 }
 .brand{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -91,6 +102,7 @@ button{font:inherit;}
   font-size:14px;
   color:var(--hero-ink);
   white-space:nowrap;
+  flex:none;
 }
 .brand b{color:var(--amber);}
 .tabs{
@@ -99,7 +111,8 @@ button{font:inherit;}
   overflow-x:auto;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
-  flex:1;
+  flex:1 1 auto;
+  min-width:0;
 }
 .tabs::-webkit-scrollbar{display:none;}
 .tab{
@@ -358,7 +371,7 @@ ul.checks input[type=checkbox]:checked::after{
   font-size:15px; text-transform:uppercase; letter-spacing:0.02em; margin:0 0 8px; color:var(--ink); font-weight:800;
 }
 .infocard p{margin:0; font-size:14px; color:var(--ink-soft);}
-.infocard .fig{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; color:var(--teal-deep);}
+.fig{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; color:var(--teal-deep);}
 
 footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-soft); font-size:12.5px; max-width:var(--maxw); margin:0 auto;}
 
@@ -428,7 +441,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
   30%{box-shadow:0 0 0 6px var(--glow,rgba(14,110,115,0.3));}
   100%{box-shadow:0 6px 18px rgba(18,24,28,0.06);}
 }
-.badge{position:absolute; top:12px; right:12px; font-weight:800; font-size:10.5px; color:#fff; padding:4px 10px; border-radius:999px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
 .book-top{display:flex; gap:14px;}
 .cover{flex:0 0 70px; width:70px; height:104px; border-radius:8px; overflow:hidden; position:relative; box-shadow:0 3px 8px rgba(0,0,0,0.15); border:3px solid #fff;}
 .cover-placeholder{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:5px; text-align:center; background:linear-gradient(160deg, var(--spine,var(--teal)), rgba(0,0,0,0.28));}
@@ -890,14 +902,13 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
     </div>
   </div>
 
-  <section class="block" style="--dep:#C1512F; --anx:#1D7F86; --acc:#3F7A4E; --comp:#A94B72; --mean:#8A600C; --mod:#6A5AA0;">
+  <section class="block">
 
     <div class="shelf">
       <div class="shelf-title"><span class="shelf-dot" style="background:var(--dep)"></span>Депрессия</div>
       <div class="book-grid">
 
         <div class="book-card" data-category="dep" style="--spine:var(--dep)" data-title="Feeling Good The New Mood Therapy" data-author="David Burns">
-          <span class="badge" style="background:var(--dep)">1980</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Feeling Good</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -911,7 +922,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
         </div>
 
         <div class="book-card" data-category="dep" style="--spine:var(--dep)" data-title="Mind Over Mood" data-author="Greenberger Padesky">
-          <span class="badge" style="background:var(--dep)">1995</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Mind Over Mood</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -932,7 +942,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
       <div class="book-grid">
 
         <div class="book-card" data-category="anx" style="--spine:var(--anx)" data-title="The Worry Cure Leahy" data-author="Robert Leahy">
-          <span class="badge" style="background:var(--anx)">2005</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>The Worry Cure</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -946,7 +955,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
         </div>
 
         <div class="book-card" data-category="anx" style="--spine:var(--anx)" data-title="Anxiety and Worry Workbook" data-author="David Clark Aaron Beck">
-          <span class="badge" style="background:var(--anx)">2012</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Anxiety &amp; Worry Workbook</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -967,7 +975,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
       <div class="book-grid">
 
         <div class="book-card" data-category="acc" style="--spine:var(--acc)" data-title="The Happiness Trap" data-author="Russ Harris">
-          <span class="badge" style="background:var(--acc)">2007</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>The Happiness Trap</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -981,7 +988,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
         </div>
 
         <div class="book-card" data-category="acc" style="--spine:var(--acc)" data-title="A Liberated Mind" data-author="Steven Hayes">
-          <span class="badge" style="background:var(--acc)">2019</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>A Liberated Mind</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -1002,7 +1008,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
       <div class="book-grid">
 
         <div class="book-card" data-category="comp" style="--spine:var(--comp)" data-title="Self-Compassion Neff" data-author="Kristin Neff">
-          <span class="badge" style="background:var(--comp)">2011</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Self-Compassion</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -1023,7 +1028,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
       <div class="book-grid">
 
         <div class="book-card" data-category="mean" style="--spine:var(--mean)" data-title="Man's Search for Meaning Frankl" data-author="Viktor Frankl">
-          <span class="badge" style="background:var(--mean)">1946</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Man's Search for Meaning</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -1044,7 +1048,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
       <div class="book-grid">
 
         <div class="book-card" data-category="mod" style="--spine:var(--mod)" data-title="Retrain Your Brain Cognitive Behavioral Therapy" data-author="Seth Gillihan">
-          <span class="badge" style="background:var(--mod)">2016</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Retrain Your Brain</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -1058,7 +1061,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
         </div>
 
         <div class="book-card" data-category="mod" style="--spine:var(--mod)" data-title="The Upward Spiral" data-author="Alex Korb">
-          <span class="badge" style="background:var(--mod)">2015</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>The Upward Spiral</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
@@ -1072,7 +1074,6 @@ footer.site-footer{padding:30px 6vw 46px; text-align:center; color:var(--ink-sof
         </div>
 
         <div class="book-card" data-category="mod" style="--spine:var(--mod)" data-title="Overcoming Anxiety Kennerley" data-author="Helen Kennerley">
-          <span class="badge" style="background:var(--mod)">Overcoming</span>
           <div class="book-top">
             <div class="cover"><div class="cover-placeholder"><span>Overcoming Anxiety</span></div><img class="cover-img" alt="" loading="lazy"></div>
             <div class="book-meta">
